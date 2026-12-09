@@ -38,3 +38,5 @@ Raw notes, written as things happen. Used later to write the final incident repo
 - Pasted a block of commands into the SSH session. The terminal added a hidden paste marker, so bash tried to run "[200~cd" and printed "command not found". The pull and start never ran, and deploy.log got a garbled line.
 - Also checked the VM .env after, because the hidden password prompt and the pasted lines got mixed up.
 - Fix: deleted deploy.log, rewrote the VM .env, and ran the commands one at a time. Waited for the prompt after logging in before pasting anything.
+- Clean-clone test showed version f1eb1e3 instead of "local". Cause: I had run "export TAG=..." earlier in the same terminal, and it overrides .env. Fix: unset TAG, rebuild.
+- Cleanup: ran "docker compose down -v" from the real project folder instead of the clone, which only deleted my local test database. Checked with docker ps -a that no clone-test containers were left. Lesson: put cd in the same command as the cleanup.
