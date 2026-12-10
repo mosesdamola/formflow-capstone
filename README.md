@@ -152,7 +152,7 @@ I cloned the repo fresh, built it, and it ran.
 
 ## Azure setup used
 
-Resource group `rg-formflow`, VM `vm-formflow` (Ubuntu 24.04, West Europe), ports 80 and 22 open, SSH key login only. Docker installed with the official script.
+Resource group `rg-formflow`, VM `vm-formflow` (Ubuntu 24.04, Standard_D2als_v6, UK South), ports 80 and 22 open, SSH key login only. Docker installed with the official script.
 
 ## Teardown
 

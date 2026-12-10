@@ -64,6 +64,6 @@ Only the names of the secrets appear in my screenshots (screenshot 23), never th
 
 - **A second compose file for the VM.** I added `docker-compose.prod.yml`. It only pulls images and has no `build:` sections, because the VM should run what the pipeline built and not build its own.
 - **`--preload` on gunicorn.** I found a crash on the first start (see the incident report) and fixed it in the backend Dockerfile.
-- **VM size.** I planned a small B-series VM, but my subscription blocked every B-series size in every region I tried (`NotAvailableForSubscription`). I used a small D-series size instead, in West Europe. The OS disk type was locked by the portal for this size, so I left the default.
+- **VM size.** I planned a small B-series VM, but my subscription blocked every B-series size in every region I tried (`NotAvailableForSubscription`). I used a small D-series size instead (`Standard_D2als_v6`), in UK South. The OS disk type was locked by the portal for this size, so I left the default.
 - **Port 22 is open to all addresses.** GitHub's runners have no fixed IP, so I cannot limit SSH to one address. I reduced the risk with key-only login (no passwords) and a short-lived VM. In a real system I would use a self-hosted runner or Azure Bastion.
 - **Docs-only pushes do not deploy.** I added `paths-ignore` for `docs/**` and `*.md` so screenshots and notes do not trigger a deploy.
